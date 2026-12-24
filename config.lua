@@ -5,3 +5,7 @@ if configHelpers.setMod(mod) then return end
 configHelpers.input("tooltips")
 configHelpers.presets.menuButtons()
 configHelpers.presets.updateOptions()
+
+imgui.Separator()
+
+configHelpers.input("copySingle")
