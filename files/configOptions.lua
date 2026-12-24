@@ -15,6 +15,7 @@ return {
 		type = "bool",
 		name = "Place Copied Event",
 		tooltips = { short = "Place the last copied single event" },
-		default = true
+		default = true,
+		off = false
 	}
 }
