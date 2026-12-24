@@ -1,0 +1,66 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Show custom event ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''if not self:checkActiveLayer({type = self.placeEvent}) then'''
+payload = '''if not self:checkActiveLayer({type = utilitools.files.event_placing.eventPlacing.getType(self.placeEvent)}) then'''
+position = "at"
+target = "states/Editor.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self:drawCursorEvent(self.placeEvent,self.cursorAngle,self.cursorBeat,eventAlpha)'''
+payload = '''self:drawCursorEvent(utilitools.files.event_placing.eventPlacing.getType(self.placeEvent),self.cursorAngle,self.cursorBeat,eventAlpha)'''
+position = "at"
+target = "states/Editor.lua"
+times = 1
+
+# Place custom event ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''if self.placeEvent ~= '' and Event.info[self.placeEvent] then'''
+payload = '''
+if utilitools.files.event_placing.eventPlacing.isCustom(self.placeEvent) then
+	local event = utilitools.files.event_placing.eventPlacing.getEvent(self.placeEvent, { angle2 = self.cursorAngle })
+	if event then
+		event.time = self.cursorBeat
+		event.angle = self.cursorAngle
+
+		table.insert(self.level.events, event)
+		self.selectedEvent = self.level.events[#self.level.events]
+
+		self.unsavedChanges = true
+		self:updateBiggestBeat()
+	end
+elseif self.placeEvent ~= '' and Event.info[self.placeEvent] then
+'''
+position = "at"
+target = "states/Editor.lua"
+times = 1
+
+# Place custom event ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''editorClipboard.endAngle = self.multiselectEndAngle'''
+payload = ''' if mods.event_placing.config.copySingle and #editorClipboard.data == 1 then self.placeEvent = utilitools.files.event_placing.eventPlacing.makeEvent(editorClipboard.data[1]) or "" end'''
+position = "after"
+target = "states/Editor.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''editorClipboard.endAngle = editorClipboard.data[1].angle'''
+payload = '''if mods.event_placing.config.copySingle then self.placeEvent = utilitools.files.event_placing.eventPlacing.makeEvent(editorClipboard.data[1]) or "" end'''
+position = "after"
+target = "states/Editor.lua"
+times = 1

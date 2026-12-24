@@ -1,0 +1,12 @@
+{
+	"id": "event_placing",
+	"name": "Event Placing",
+	"version": "1.0.0",
+	"author": "Pentatrate",
+	"description": "API for placing events with custom properties.",
+	"config": {},
+	"depends": {
+		"utilitools": ">=1.3.28"
+	},
+	"conflicts": {}
+}
